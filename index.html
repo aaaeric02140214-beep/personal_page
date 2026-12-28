@@ -34,15 +34,23 @@
     .logo { font-weight: 800; letter-spacing: .08em; }
     nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .95rem; }
     nav a:hover { color: var(--text); }
-    .hero { min-height: 68vh; display: grid; align-content: center; justify-items: start; padding: 70px 0 90px; }
+    .hero {
+      min-height: 68vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      align-items: center;
+      gap: 48px;
+      padding: 70px 0 90px;
+    }
+    .hero-content { min-width: 0; }
     .avatar-frame {
-      width: 148px;
-      height: 148px;
-      padding: 5px;
-      margin-bottom: 28px;
+      width: 260px;
+      height: 260px;
+      padding: 6px;
+      justify-self: end;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 34px rgba(139,124,255,.28);
+      box-shadow: 0 0 48px rgba(139,124,255,.3);
     }
     .avatar-frame img {
       display: block;
@@ -72,9 +80,14 @@
     @media (max-width: 620px) {
       nav { align-items: flex-start; flex-direction: column; }
       nav a { margin: 0 16px 0 0; }
+      .hero {
+        min-height: 58vh;
+        grid-template-columns: 1fr;
+        justify-items: start;
+        gap: 30px;
+      }
+      .avatar-frame { width: 180px; height: 180px; justify-self: start; grid-row: 1; }
       .cards { grid-template-columns: 1fr; }
-      .hero { min-height: 58vh; }
-      .avatar-frame { width: 128px; height: 128px; }
     }
   </style>
 </head>
@@ -91,15 +104,17 @@
 
   <main>
     <section class="hero container" id="about">
+      <div class="hero-content">
+        <div class="eyebrow">WELCOME TO MY SPACE</div>
+        <h1>嗨，我是<br><span>陳奕恩</span></h1>
+        <p class="intro">歡迎來到我的個人介紹頁！這裡記錄我的興趣與熱愛，也分享生活中讓我充滿動力的事物。</p>
+        <div class="actions">
+          <a class="button primary" href="#interests">認識我的興趣</a>
+          <a class="button secondary" href="#about-more">更多關於我</a>
+        </div>
+      </div>
       <div class="avatar-frame">
         <img src="./profile%20(2).jpg" alt="陳奕恩的個人頭像">
-      </div>
-      <div class="eyebrow">WELCOME TO MY SPACE</div>
-      <h1>嗨，我是<br><span>陳奕恩</span></h1>
-      <p class="intro">歡迎來到我的個人介紹頁！這裡記錄我的興趣與熱愛，也分享生活中讓我充滿動力的事物。</p>
-      <div class="actions">
-        <a class="button primary" href="#interests">認識我的興趣</a>
-        <a class="button secondary" href="#about-more">更多關於我</a>
       </div>
     </section>
 
